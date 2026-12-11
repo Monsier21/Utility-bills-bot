@@ -1,0 +1,638 @@
+<!-- Вымышленная тестовая квитанция: имена, адреса и номера не настоящие. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Рахунок на сплату</title>
+</head>
+<style>
+    @page  {
+        margin: 25px;
+    }
+
+    @font-face {
+        font-family: 'NaftogazRegular';
+        font-display: swap;
+        src: url('') format("opentype");
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    body {
+        font-family: "NaftogazRegular";
+        font-size: 12px;
+        line-height: 12px;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+        color: #222427;
+        margin: 0;
+        background: #00000080;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .text-right {
+        text-align: right;
+    }
+    .text-left {
+        text-align: left;
+    }
+    .font-7 {
+        font-size: 7px;
+        line-height: 9px;
+        letter-spacing: 0.8px;
+    }
+    .font-8 {
+        font-size: 8px;
+        line-height: 10px;
+        letter-spacing: 0px;
+    }
+    .font-9 {
+        font-size: 9px;
+        line-height: 11px;
+        letter-spacing: 0.15px;
+    }
+    .font-10 {
+        font-size: 10px;
+        line-height: 12px;
+    }
+    .font-11 {
+        font-size: 11px;
+        line-height: 13px;
+    }
+    .font-12 {
+        font-size: 12px;
+        line-height: 14px;
+    }
+    .font-13 {
+        font-size: 13px;
+        line-height: 15px;
+    }
+    .font-14 {
+        font-size: 14px;
+        line-height: 16px;
+    }
+    .font-15 {
+        font-size: 15px;
+        line-height: 15px;
+    }
+    .font-16 {
+        font-size: 16px;
+        line-height: 18px;
+    }
+    .font-17 {
+        font-size: 17px;
+        line-height: 17px;
+    }
+    .font-17-5 {
+        font-size: 17.5px;
+        line-height: 17.5px;
+    }
+    .font-18 {
+        font-size: 18px;
+        line-height: 20px;
+    }
+    .font-20 {
+        font-size: 20px;
+        line-height: 26px;
+        letter-spacing: 0;
+    }
+    .font-w-bold {
+        font-weight: bold;
+    }
+    .uppercase {
+        text-transform: uppercase;
+    }
+    table {
+        width: 100%;
+        border-spacing: 0;
+        border-collapse: collapse;
+        table-layout:fixed;
+    }
+    td {
+        padding: 5px 2px;
+    }
+    tr td:first-child,
+    tr td:last-child {
+        padding: 5px 6px;
+    }
+    .html-page-wrapper {
+        width: 742px;
+        margin: 0 auto;
+        padding: 24px 26px;
+        background: #ffffff;
+
+    }
+    .html-page {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .table-block{
+        display: table;
+    }
+    .tr-block{
+        display: table-row;
+    }
+    .table-head{
+        display: table-header-group;
+    }
+    .td-block {
+        height: auto;
+        display: table-cell;
+        margin: 0 0 0 0;
+        padding: 0;
+    }
+    .bottom-line-2 {
+        border-bottom: 2px solid #14375C;
+    }
+    .bottom-line-1 {
+        border-bottom: 1px solid #14375C;
+    }
+    .bg-blue {
+        background: #c3e7fb;
+    }
+    .bg-dark-blue {
+        background: #12385B;
+    }
+    .bg-grey {
+        background: #DBDAD3;
+    }
+    .price {
+        border: 2px solid #ef7d1f;
+    }
+    .price-left {
+        border: 2px solid #ef7d1f;
+        border-right: none;
+    }
+    .price-right {
+        border: 2px solid #ef7d1f;
+        border-left: none;
+    }
+    .text-black {
+        color: #000000;
+    }
+    .text-grey {
+        color: #636466;
+    }
+    .text-blue {
+        color: #14375C;
+    }
+    .text-white {
+        color: white;
+    }
+    .text-yellow {
+        color: #ef7d1f;
+    }
+    .logoNG {
+        width: 180px;
+        height: auto;
+    }
+    .icon {
+        width: auto;
+        height: 10px;
+    }
+    .qr {
+        width: auto;
+        height: 100px;
+        display: inline-block;
+    }
+    .year-title {
+        background: #14375C;
+        color: #fff;
+        font-size: 20px;
+        line-height: 22px;
+        padding: 15px 35px;
+        margin: 40px -25px 0;
+    }
+    .year {
+        width: 90%;
+        height: auto;
+    }
+    .lowercase {
+        text-transform: lowercase;
+    }
+    .text-header{
+        font-weight: 400;
+        text-transform: uppercase;
+    }
+    p{
+        margin: 0px;
+    }
+    ul {
+        margin-top: -15px;
+        list-style: none;
+        padding: 0px 0px;
+        width: 100%;
+    }
+    li {
+        margin: 11px;
+    }
+    li::before {
+        content: "• ";
+        color: #12385B;
+        margin-bottom: 5px;
+        margin-left: -10px;
+        font-size: 12px;
+        line-height: 8px;
+    }
+    ul li p {
+        margin-top: -12px;
+    }
+    .list-head{
+        margin: 10px 0px;
+    }
+    .table-wrapper {
+        display: contents;
+    }
+    .formed {
+        letter-spacing: 0;
+    }
+    a {
+        text-decoration: unset;
+    }
+    .img-wrapper {
+        height: 20px;
+        text-align: center;
+        vertical-align: middle;
+    }
+    .bill-qr {
+        width: 110px;
+        height: auto;
+    }
+</style>
+
+<body>
+<div class="html-page-wrapper">
+    <div class="html-page">
+        <div class="tr-block">
+            <div width="33%" style="width: 33%" class="td-block">
+                <div class="bottom-line-2">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <td class="font-18 text-blue" style="padding-left: 0; padding-right: 0;">
+                                Рахунок за спожитий газ
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="padding-right: 20px">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <td colspan="3" class="font-14" style="padding-top: 10px;">
+                                <strong>Тестенко Т.Т.</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="font-12 bottom-line-1">
+                                вулиця Прикладна, буд.1, кв.1, місто Тестоград, 00000 <br><br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="bottom-line-1 text-blue">
+                                Особовий рахунок
+                            </td>
+                            <td class="bottom-line-1 text-right">
+                                900000000001
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="bottom-line-1 text-blue">
+                                EIC код
+                            </td>
+                            <td colspan="2" class="bottom-line-1 text-right">
+                                00XX00X00000000X
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="text-grey font-9">
+                                <br/>Обов'язково вкажіть номер особового рахунку при оплаті в касах банку або через Інтернет.
+                            </td>
+                        </tr>
+
+                        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div width="37%" style="width: 37%" class="td-block">
+                <div class="bottom-line-2">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <td class="font-18 text-blue" colspan="6">
+                                жовтень 2026
+                            </td>
+
+
+
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: -4px;">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <td colspan="50" class="bottom-line-1">
+                                Спожито, м<sup>3</sup>
+                            </td>
+                            <td colspan="50" class="bottom-line-1 text-right">
+                                0.27
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="100" class="text-grey font-9">
+                                Об’єм газу, визначений вашим оператором ГРМ.
+                                <br><br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="50" class="bottom-line-1">
+                                Тарифний план
+                            </td>
+                            <td colspan="50" class="bottom-line-1 text-right" style="white-space: nowrap">
+                                «Фіксований»
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="75">
+                                Тариф, грн/м<sup>3</sup>
+                            </td>
+                            <td colspan="25" class="text-right">
+                                7.95689
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="75" class="bg-grey">
+                                Нараховано, грн
+                            </td>
+                            <td colspan="25" class="bg-grey text-right">
+                                2.15
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="75" class="bottom-line-1">
+                                <span style="text-transform: capitalize;">Борг</span>, грн
+                            </td>
+                            <td colspan="25" class="bottom-line-1 text-right">
+                                3.98
+                            </td>
+                        </tr>
+
+                        
+                        <tr>
+                            <td colspan="75" class="bottom-line-1">
+                                Сплачено, грн
+                            </td>
+                            <td colspan="25" class="bottom-line-1 text-right">
+                                3.98
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="100" class="text-grey font-9">
+                                Станом на 31.10.2026, не враховано оплати, проведені після.<br/>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="50" class="bottom-line-1">
+                                Пеня, грн
+                            </td>
+                            <td colspan="50" class="bottom-line-1 text-right">
+                                0.00
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="100" class="text-grey font-9">
+                                Нараховується в розмірі 0,01% від суми простроченого платежу за кожен день прострочення.
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div width="30%" style="width: 30%; padding-left: 20px" class="td-block">
+                <p>&nbsp;</p>
+                <div style="margin-top: -24px; margin-bottom: 15px;">
+                    <img class="logoNG" src="#" alt="logoNG"/>
+                </div>
+
+
+
+
+                <div class="font-9">Адреса для листування:&nbsp;вул. Соборна, 1а, м. Кропивницький, Україна, 25001</div>
+
+                <div class="font-9">Юридична адреса: вул. Шолуденка, 1,<br/> м. Київ, Україна, 04116</div>
+
+                <div class="font-9" style="padding: 10px 0;">
+
+                    +380 66 300 2 888<br/>
+
+                    +380 98 300 2 888<br/>
+
+                    +380 93 300 2 888<br/>
+                </div>
+
+                <div class="bg-grey font-8" style="padding: 5px;">
+                    <b class="font-9">ТОВ «Газопостачальна компанія «Нафтогаз України»</b><br/><br/>
+                    ЄДРПОУ 40121452<br/><br/>
+                    IBAN: UA000000000000000000000000000<br/>
+                    АБ «УКРГАЗБАНК»<br/>
+                </div>
+            </div>
+        </div>
+
+        <div class="tr-block">
+            <div width="33%" style="width: 33%; vertical-align: bottom" class="td-block">
+                <table style="padding-right: 20px; margin-top: 10px">
+                    <tbody>
+                                        </tbody>
+                </table>
+            </div>
+            <div width="37%" style="width: 37%; vertical-align: bottom" class="td-block">
+                <div class="price">
+                    <table>
+                        <tbody>
+                        <tr class="font-16">
+                            <td colspan="7">
+                                До сплати, грн
+                            </td>
+                            <td colspan="3" class="text-right">
+                                <strong>
+                                    2.14
+                                </strong>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div width="30%" style="width: 30%;" class="td-block">
+                <table style="padding-left: 20px; margin-top: 5px;">
+                    <tbody>
+                    <tr>
+                        <td class="font-9" style="padding: 30px 0 5px 25px; margin-bottom: -40px;">
+                            <b>Будь ласка, сплатіть до 25 листопада 2026</b>
+                        </td>
+                    </tr>
+                                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="pdf-page" style="margin: 10px -25px; overflow: hidden;">
+        <div class="tr-block">
+            <div style="padding: 5px 0; margin: 0 -25px; width: 150%" class="bg-grey text-center font-11">
+                Щоб скоригувати обʼєми, зверніться до вашого оператора ГРМ. Зміни будуть відображені у платіжці наступного місяця.
+            </div>
+            <div style="height: 4px; width: 150%;  margin: 0 -25px;" class="bg-dark-blue"></div>
+        </div>
+    </div>
+
+    <div class="html-page">
+        <div class="tr-block" style="margin-top: 10px;">
+            <div style="padding: 10px 20px;" class="bg-dark-blue text-white text-left font-18">
+                Обирайте рахунки онлайн — обирайте зручність
+            </div>
+        </div>
+    </div>
+
+    <div class="html-page" style="margin-top: 2px;">
+        <div class="tr-block">
+            <div width="32%" style="width: 32%; padding-left: 20px" class="td-block">
+                <div class="text-blue list-head font-12">Як формуються рахунки?</div>
+                <br/>
+                <ul class="font-9" >
+                    <li>
+                        <p><b class="text-blue">3 1 до 5 числа </b><br/>
+                            передавайте показання лічильника вашому облгазу (оператору ГРМ).</p>
+                    </li>
+                    <li>
+                        <p><b class="text-blue">До 9 числа</b><br/>
+                            ваш облгаз (оператор ГРМ) формує та передає дані на Платформу газотранспортної системи. </p>
+                    </li>
+                    <li>
+                        <p><b class="text-blue">До 12 числа </b><br/>
+                            ми формуємо рахунок за спожитий газ на основі даних, отриманих від облгазу (оператора ГРМ) на Платформі. </p>
+                    </li>
+                    <li>
+                        <p><b class="text-blue">Якщо ви не згодні з нарахованими об'ємами, зверніться до вашого облгазу</b><br/>
+                            (оператора ГРМ) із запитом щодо коригування об'ємів. </p>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="width: 32%" class="td-block">
+                <div class="text-blue list-head font-12">Як сплачувати рахунки?</div>
+                <br/>
+                <ul class="font-9">
+                    <li>
+                        <p>
+                            Через особистий кабінет<br/>
+                            <b><a href="#" class="text-blue" title="Особистий кабінет">my.gas.ua</a></b>
+                        </p>
+                    </li>
+                    <li>
+                        <p>На сайті&nbsp;&nbsp;<a href="#" class="text-blue" title="Особистий кабінет">gas.ua</a><br/>
+                            без реєстрації у розділі "Клієнтам".</p>
+                    </li>
+                    <li>
+                        <p>Через чатбот GASUA<br/>
+                            у <a href="#" class="text-blue" title="ViberBot">Viber</a> або
+                            <a href="#" class="text-blue" target="_blank" title="TelegramBot">Telegram</a>.</p>
+                    </li>
+                    <li>
+                        <p><b class="text-blue">Будь-які платіжні системи </b><br/>
+                            та термінали самообслуговування.</p>
+                    </li>
+                    <li>
+                        <p><b class="text-blue">У відділеннях</b><br/>
+                            будь-якого банку, Укрпошти та Нової пошти.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="width: 36%;" class="td-block text-center">
+                <div class="text-center">
+                    <div style="position: relative">
+                        <a href="#" style="position: absolute; right: 170px; top: 0px; height: 100px; width: 80px;" >
+                            <img class="qr" src="#" alt="qr"/>
+                        </a>
+
+                        <a href="#" style="position: absolute; right: 60px; top: 0px; height: 100px; width: 80px;">
+                            <img class="qr" src="#" alt="qr"/>
+                        </a>
+                    </div>
+
+                    <div style="position: relative">
+                        <a href="#" style="position: absolute; right: 170px; top: 115px; height: 100px; width: 80px;">
+                            <img class="qr" src="#" alt="qr"/>
+                        </a>
+
+                        <a href="#" style="position: absolute; right: 60px; top: 115px; height: 100px; width: 80px;">
+                            <img class="qr" src="#" alt="qr"/>
+                        </a>
+                    </div>
+
+                    <div style="position: relative">
+                        <img
+                            class="qr"
+                            style="position: absolute; right: 10px; top: 170px; height: 80px; width: 45px;"
+                            src="#"
+                            alt="arrow"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="html-page">
+        <div class="tr-block" style="margin-top: 10px;">
+            <div style="padding: 10px 10px 10px 20px;" class="text-blue text-left font-18">
+                Відмовитись від отримання паперової платіжки ви можете в особистому кабінеті
+            </div>
+        </div>
+    </div>
+    <div id="print-button-container">
+    <button id="print-button">Друкувати</button>
+</div>
+<style>
+    @media  print {
+        #print-button-container {
+            display: none;
+        }
+    }
+
+    #print-button-container {
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    #print-button {
+        padding: 15px 40px;
+        background-color: #fff;
+        border: 1px solid #0C375E;
+        color: #0C375E;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 18px;
+    }
+</style>
+<script>
+    document.getElementById('print-button').onclick = function () {
+        window.print();
+    }
+</script>
+</div>
+</body>
+</html>
