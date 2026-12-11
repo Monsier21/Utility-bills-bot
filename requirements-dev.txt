@@ -1,4 +1,4 @@
 -r requirements.txt
-pytest>=8
+pytest>=9.2.0
 ruff>=0.6
 reportlab>=4  # только для tools/make_fixtures.py
